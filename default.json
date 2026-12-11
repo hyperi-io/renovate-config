@@ -184,6 +184,13 @@
       "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$|python3\\.14-/"
     },
     {
+      "description": "The DFE Rust apps name the metrics handle types scalo's MetricsManager returns, so their metrics line must match the one scalo depends on. A newer line puts two metrics crates in the graph and the app stops compiling (dfe-transform-elastic#224: expected metrics::Counter, found metrics::handles::Counter). Raise this bound when scalo moves to the next metrics line.",
+      "matchRepositories": ["hyperi-io/dfe-*"],
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["metrics"],
+      "allowedVersions": "<0.25"
+    },
+    {
       "description": "hyperi-ci's OWN reusable workflows float @main on consumers (always-latest CI) - Renovate must NOT pin or bump the caller. SHA-pinning exists for THIRD-PARTY + project deps; pinning our own CI tool's version at the consumer just makes consumers miss CI fixes (they stuck on stale SHAs). Safety for @main is the internal interface gate (hyperi-ci issue #31), not a consumer pin. Deliberate pins (a chosen @vN, or @sha for a known reason) are still allowed - this rule only stops Renovate from imposing one. Last rule so it overrides helpers:pinGitHubActionDigests + the github-actions group above.",
       "matchManagers": ["github-actions"],
       "matchDepNames": ["hyperi-io/hyperi-ci"],
