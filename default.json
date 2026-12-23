@@ -157,13 +157,13 @@
       "allowedVersions": "<26.4"
     },
     {
-      "description": "Kafka cannot exceed what the operator runs. Strimzi 1.2 supports 4.2.0-4.3.1 (4.3.1 default), so 4.3.1 is a hard ceiling and anything above it is a broker the operator will refuse to reconcile. Widened from <=4.2.0 with the dfe-infra 2.2.0-rc.14 lift of strimzi-kafka-operator 0.51.0 to 1.2.0, which is the only door to 4.3.1; the two move in lockstep, so a widening here without the operator lift admits a broker nothing can reconcile. 4.4.0-rc1 is a tag and not GA. dfe-infra records this against services.kafka-version; this rule makes it hold everywhere the image is pinned, not just in the SSoT file. Verify against strimzi's kafka-versions.yaml before widening.",
+      "description": "Kafka can't exceed what the pinned Strimzi operator runs, because the operator won't reconcile a broker above its range. The rule strimzi-kafka-ceiling in dfe-infra's constraints/ holds the range and links its source. Move this line when that rule moves.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["apache/kafka", "apache/kafka-native"],
-      "allowedVersions": "<=4.3.1"
+      "allowedVersions": "<=4.3.2"
     },
     {
-      "description": "Redpanda tracks the operator chart's tested pairing, not the newest tag. dfe-infra pins v26.2.2 as the broker the operator chart 26.2.3 pairs with. Left open, Renovate proposed v26.1.14 and v26 on the compose side of repos whose PGO workload already ran v26.1.8 (dfe-loader#95, dfe-archiver#37/#34), so the two pins for one broker drifted apart. Widened from <26.2 with the dfe-infra 2.2.0-rc.14 lift of the operator and broker as one pair; move this line only when that pair moves. Constrained to the 26.2 line so patch bumps still flow.",
+      "description": "Redpanda tracks the operator chart's tested pairing, not the newest tag. The rule redpanda-operator-broker-pairing in dfe-infra's constraints/ names the pair. Without this line Renovate moved the compose pins and the PGO workload pins of one broker apart (dfe-loader#95, dfe-archiver#37). It holds one minor line so patch bumps still flow. Move it when that pair moves.",
       "matchDatasources": ["docker"],
       "matchPackageNames": [
         "redpandadata/redpanda",
