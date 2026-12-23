@@ -18,6 +18,9 @@
   "dependencyDashboard": true,
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgeBehaviour": "timestamp-required",
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": "0 days"
+  },
   "customManagers": [
     {
       "description": "Backing-service image tags pinned in our own source. testcontainers module libraries ship HARDCODED default image tags (Rust's Kafka default is confluentinc/cp-kafka:6.1.1 from 2021, Redis 5.0 from 2018), and a tag baked into a dependency's source is invisible to every manager -- Renovate reads Cargo.toml, correctly reports the crate current, and never sees the image. Testcontainers for Java, .NET and Node have all deprecated their defaults for this reason; Rust has not, so we pin in our own code and annotate it here. The convention is a `renovate:` comment followed by a BARE TAG on its own line (KAFKA_TAG = \"4.3.1\"), never embedded in the image ref -- RE2 has no lookahead, so picking the right colon out of \"${VAR:-name:tag}\" is not something one pattern can do reliably. Covers Rust consts, Python constants, shell variables and CI scripts with one regex. A digest assigned on the line after the tag (one comment line between and a rustfmt wrap are allowed) is captured as currentDigest, so a tag bump moves the digest with it. Without it Renovate rewrites the tag and leaves the old digest, and docker keeps pulling the old image. See hyperi-ai plans/2026-07-29-deps-version-parity.",
@@ -34,13 +37,6 @@
     }
   ],
   "packageRules": [
-    {
-      "description": "Security/vulnerability fixes bypass the COOLDOWN (PR raised immediately, not after 7 days) but are still PR-only - a human merges the CVE patch now.",
-      "matchDepTypes": ["*"],
-      "vulnerabilityAlerts": {
-        "minimumReleaseAge": "0 days"
-      }
-    },
     {
       "description": "Same-org HyperI packages bypass the cooldown - we publish these ourselves, supply-chain risk for our own packages is governed by our own CI gates and release process, not by external-attacker cooldown logic. Matches anything whose source URL points back to github.com/hyperi-io/* - crates.io, PyPI, npm, GitHub Actions, plus any GHCR images that set the org.opencontainers.image.source label (which the hyperi-ci container handler does by default).",
       "matchSourceUrls": [

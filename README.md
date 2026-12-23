@@ -74,7 +74,7 @@ patch flow.
 
 ### How it's configured
 
-One root setting and three packageRule blocks in `default.json`:
+Two root settings and two packageRule blocks in `default.json`:
 
 1. Global `"minimumReleaseAge": "7 days"` at root with
    `"minimumReleaseAgeBehaviour": "timestamp-required"` (Renovate
@@ -89,8 +89,8 @@ One root setting and three packageRule blocks in `default.json`:
    `"matchPackageNames": ["ghcr.io/hyperi-io/**"]` ->
    `"minimumReleaseAge": "0 days"` -- backstop for any GHCR HyperI
    image that lacks `org.opencontainers.image.source` labels.
-4. `vulnerabilityAlerts: { "minimumReleaseAge": "0 days" }` nested
-   override -- CVE fixes bypass the cooldown. No automerge: they are
+4. `"vulnerabilityAlerts": { "minimumReleaseAge": "0 days" }` at root --
+   CVE fixes bypass the cooldown. Renovate ignores it inside a packageRule. No automerge: they are
    PR-only like everything else.
 
 Verified firing, not assumed: `brace-expansion@5.0.8` was raised 5.7 days
