@@ -172,16 +172,23 @@
       "allowedVersions": "<26.3"
     },
     {
-      "description": "Python baseline for the whole suite: the 3.14 line. A requires-python floor reads to Renovate as permission to offer anything newer, and an image whose builder venv names a different interpreter than its runtime will not start (dfe-engine#36: a 3.12 venv carried into a 3.14 runtime). So the suite moves interpreters together, deliberately. This is a REGEX, not a comparator: docker versioning has no ranges, and the npm-semver fallback reads a suffixed tag like `3.14-slim` as a prerelease that matches nothing, so the old `<3.13` silently blocked every suffixed tag, patches included. Matches 3.14, 3.14.N and their suffixed variants. Move it to 3.15 when the suite does.",
+      "description": "Python baseline for the whole suite: the 3.15 line. A requires-python floor reads to Renovate as permission to offer anything newer, and an image whose builder venv names a different interpreter than its runtime will not start (dfe-engine#36: a 3.12 venv carried into a 3.14 runtime). So the suite moves interpreters together, deliberately. This is a REGEX, not a comparator: docker versioning has no ranges, and the npm-semver fallback reads a suffixed tag like `3.14-slim` as a prerelease that matches nothing, so the old `<3.13` silently blocked every suffixed tag, patches included. Matches 3.15, 3.15.N and their suffixed variants.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["python"],
+      "allowedVersions": "/^3\\.15(\\.\\d+)?(-.+)?$/"
+    },
+    {
+      "description": "collector-api stays on the 3.14 line. It isn't part of the suite, and its own team picks when it moves.",
+      "matchRepositories": ["hyperi-io/collector-api"],
       "matchDatasources": ["docker"],
       "matchPackageNames": ["python"],
       "allowedVersions": "/^3\\.14(\\.\\d+)?(-.+)?$/"
     },
     {
-      "description": "uv's builder images carry the interpreter in the tag (`python3.14-trixie-slim`, `0.9.0-python3.14-trixie-slim`), so they follow the same 3.14 line as the python runtime they hand a venv to: builder and runtime interpreters must match. A plain version tag (`0.9.5`, the uv binary copied into another image) carries no interpreter and keeps updating.",
+      "description": "uv's builder images carry the interpreter in the tag (`python3.15-trixie-slim`, `0.9.0-python3.15-trixie-slim`), so they follow the same 3.15 line as the python runtime they hand a venv to: builder and runtime interpreters must match. A plain version tag (`0.9.5`, the uv binary copied into another image) carries no interpreter and keeps updating.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/astral-sh/uv"],
-      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$|python3\\.14-/"
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$|python3\\.15-/"
     },
     {
       "description": "The DFE Rust apps name the metrics handle types scalo's MetricsManager returns, so their metrics line must match the one scalo depends on. A newer line puts two metrics crates in the graph and the app stops compiling (dfe-transform-elastic#224: expected metrics::Counter, found metrics::handles::Counter). Raise this bound when scalo moves to the next metrics line.",
