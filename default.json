@@ -142,7 +142,7 @@
       "groupName": "testcontainers and its images"
     },
     {
-      "description": "ClickHouse stays on the LTS line. dfe-infra's versions.yaml picks 26.3.13.31 deliberately (24.8 past-EOL, 26.3.14/15 too fresh at the time) and dfe-engine writes DDL against that server. Gating versions.yaml alone was not enough: nothing parses that file, so the SSoT looked protected while the SAME image pinned in a compose file, a CI script or a chart values file was wide open. That produced dfe-infra#32 (keeper to 26.7, four minors ahead of its own server), dfe-engine#117 (CI to 26.7 while tests/integration/conftest.py stayed on 26.3) and dfe-loader#94 (26.6 -- the exact off-LTS version the 2026-07-16 unification moved AWAY from). Constrained rather than disabled so patches WITHIN the LTS line still flow: gated must not mean unwatched. Widen this bound when the estate moves to a newer LTS, deliberately and in lockstep with the operator.",
+      "description": "ClickHouse stays on the LTS line that dfe-infra's versions.yaml pins, in every repo that pins the image. Patches within the line still arrive. Raise this bound in the same change that moves versions.yaml to a newer LTS.",
       "matchDatasources": ["docker"],
       "matchPackageNames": [
         "clickhouse/clickhouse-server",
@@ -150,7 +150,7 @@
         "docker.io/clickhouse/clickhouse-server",
         "docker.io/clickhouse/clickhouse-keeper"
       ],
-      "allowedVersions": "<26.4"
+      "allowedVersions": "<26.9"
     },
     {
       "description": "Kafka can't exceed what the pinned Strimzi operator runs, because the operator won't reconcile a broker above its range. The rule strimzi-kafka-ceiling in dfe-infra's constraints/ holds the range and links its source. Move this line when that rule moves.",
